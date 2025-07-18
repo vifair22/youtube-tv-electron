@@ -25,8 +25,8 @@ function setupThumbnailRedirect() {
 /* 2   Browser-window factory                                */
 /* ─────────────────────────────────────────────────────────── */
 function createWindow() {
-  const isDev = process.env.BORDERLESS === '1';      // your dev flag
-  const isFullScreen = !isDev;                       // prod = real kiosk
+  const isDev       = process.env.BORDERLESS === '1';
+  const isFullScreen = !isDev;
 
   const win = new BrowserWindow({
     fullscreen: isFullScreen,
@@ -36,34 +36,30 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
-      preload: path.join(__dirname, 'cursor-hide.js'),
-      /* Pass one argument telling the preload if we are truly full-screen */
+      preload: path.join(__dirname, 'yt-tv-hacks.js'),
+      /* still pass the flag your old preload expected */
       additionalArguments: [`--fs=${isFullScreen}`]
     }
   });
 
-  if (isDev) {
-    win.webContents.openDevTools({ mode: 'detach' });
-  } else {
-    win.setMenu(null);                               // disable Alt menu
-  }
+  if (isDev) win.webContents.openDevTools({ mode: 'detach' });
 
   win.loadURL('https://youtube.com/tv', {
     userAgent:
-      'Mozilla/5.0 (PS4; Leanback Shell) Gecko/20100101 Firefox/65.0 '
-      + 'LeanbackShell/01.00.01.75 Sony PS4/ (PS4, , no, CH)'
+      'Mozilla/5.0 (Linux; Android 12) Cobalt/22.2.3-gold (PS4)'
   });
 
-  win.webContents.on('did-finish-load', () => {
-    win.webContents.setZoomFactor(0.25);             // optional 4-K tweak
-  });
+  //win.webContents.on('did-finish-load', () => {
+   // win.webContents.setZoomFactor(0.25);   // keep your 4-K trick
+  //});
 }
+
 
 /* ─────────────────────────────────────────────────────────── */
 /* 3   App lifecycle                                          */
 /* ─────────────────────────────────────────────────────────── */
 app.whenReady().then(() => {
-  setupThumbnailRedirect();
+  //setupThumbnailRedirect();
   createWindow();
 });
 
