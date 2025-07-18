@@ -1,10 +1,7 @@
 // cursor-hide.js  — hide cursor after any keypress, show on mouse-move
 (() => {
-  /* read the flag passed by additionalArguments */
-  const FULL_SCREEN = process.argv.some(arg => arg === '--fs=true');
-  if (!FULL_SCREEN) return;               // dev / borderless: do nothing
 
-  let hidden = false;                     // current cursor state
+  let hidden = false;
 
   function hide() {
     if (hidden) return;
@@ -20,7 +17,7 @@
       document.documentElement.style.cursor = '';
   }
 
-  /* Hide on any key press, revive on first mouse-move afterwards */
+
   window.addEventListener('keydown', () => {
     hide();
     const once = () => {
@@ -28,5 +25,5 @@
       window.removeEventListener('mousemove', once, true);
     };
     window.addEventListener('mousemove', once, true);
-  }, true);              // capture: works regardless of focused element
+  }, true);
 })();

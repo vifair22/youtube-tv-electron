@@ -1,7 +1,7 @@
 // index.js  — main process entry
 'use strict';
 
-const { app, BrowserWindow, session } = require('electron');
+const { app, BrowserWindow} = require('electron');
 const path = require('path');
 
 /* ─────────────────────────────────────────────────────────── */
@@ -20,7 +20,6 @@ function createWindow() {
       contextIsolation: true,
       sandbox: true,
       preload: path.join(__dirname, 'cursor-hide.js'),
-      additionalArguments: [`--fs=${isFullScreen}`]
     }
   });
 
