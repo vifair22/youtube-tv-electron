@@ -19,7 +19,6 @@ function createWindow() {
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
-      preload: path.join(__dirname, 'yt-tv-hacks.js'),
       preload: path.join(__dirname, 'cursor-hide.js'),
       additionalArguments: [`--fs=${isFullScreen}`]
     }
