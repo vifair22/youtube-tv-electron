@@ -14,7 +14,7 @@
     "productName": "YouTubeTV",
     "files": [
       "index.js",
-      "cursor-hide.js",
+      "preload.js",
       "package.json"
     ],
     "win": {
