@@ -5,24 +5,7 @@ const { app, BrowserWindow, session } = require('electron');
 const path = require('path');
 
 /* ─────────────────────────────────────────────────────────── */
-/* 1   Hi-res thumbnail redirect                              */
-/* ─────────────────────────────────────────────────────────── */
-function setupThumbnailRedirect() {
-  const filter = {
-    urls: [
-      '*://i.ytimg.com/vi/*/*default.*',
-      '*://i.ytimg.com/vi_webp/*/*default.*'
-    ]
-  };
-
-  session.defaultSession.webRequest.onBeforeRequest(filter, (d, cb) => {
-    if (d.url.includes('hq720')) return cb({});
-    cb({ redirectURL: d.url.replace(/(mq|hq)default/, 'hq720') });
-  });
-}
-
-/* ─────────────────────────────────────────────────────────── */
-/* 2   Browser-window factory                                */
+/* 1   Browser-window factory                                */
 /* ─────────────────────────────────────────────────────────── */
 function createWindow() {
   const isDev       = process.env.BORDERLESS === '1';
@@ -37,7 +20,7 @@ function createWindow() {
       contextIsolation: true,
       sandbox: true,
       preload: path.join(__dirname, 'yt-tv-hacks.js'),
-      /* still pass the flag your old preload expected */
+      preload: path.join(__dirname, 'cursor-hide.js'),
       additionalArguments: [`--fs=${isFullScreen}`]
     }
   });
@@ -49,17 +32,12 @@ function createWindow() {
       'Mozilla/5.0 (Linux; Android 12) Cobalt/22.2.3-gold (PS4)'
   });
 
-  //win.webContents.on('did-finish-load', () => {
-   // win.webContents.setZoomFactor(0.25);   // keep your 4-K trick
-  //});
 }
 
-
 /* ─────────────────────────────────────────────────────────── */
-/* 3   App lifecycle                                          */
+/* 1    App lifecycle                                          */
 /* ─────────────────────────────────────────────────────────── */
 app.whenReady().then(() => {
-  //setupThumbnailRedirect();
   createWindow();
 });
 
